@@ -1,0 +1,9 @@
+# stapel-hubspot
+
+> HubSpot for Stapel: attach notes written in Markdown to contacts, companies and deals, with a `hubspot` connection provider.
+
+## Rules
+- Show `get_record(ref).name` to the user before writing.
+- Always pass a marker. After `UnknownOutcome` call `find_notes(marker)` (search lags about a minute) before sending again.
+- `update_note` is safe to repeat; `create_note` is not.
+- Pass the connection's `portal_id` to `parse_record_link` so a link of another account is refused.
